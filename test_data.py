@@ -1,8 +1,7 @@
 import random
-from typing import List, Dict, Any
 import csv
 
-teachers: List[str] = [
+teachers = [
     "Иванов Иван Иванович",
     "Петров Петр Петрович",
     "Сидоров Алексей Николаевич",
@@ -11,7 +10,7 @@ teachers: List[str] = [
     "Васильева Ольга Игоревна"
 ]
 
-subjects: List[str] = [
+subjects = [
     "Математический анализ",
     "Линейная алгебра",
     "Программирование на Python",
@@ -22,15 +21,15 @@ subjects: List[str] = [
     "Компьютерные сети"
 ]
 
-directions: List[str] = ["ПМИ", "МКН", "ИБ", "КБ"]
-load_types: List[str] = ["Лекции", "Практические", "Лабораторные", "Зачет", "Экзамен"]
+directions = ["ПМИ", "МКН", "ИБ", "КБ"]
+load_types = ["Лекции", "Практические", "Лабораторные", "Зачет", "Экзамен"]
 
 def generate_group_name(direction: str, course: int, group_number: int) -> str:
     """Возвращает имя группы в правильном формате"""
     return f"{direction}-{course}{group_number}"
 
 
-def generate_valid_schedule() -> Dict[str, Any]:
+def generate_valid_schedule():
     """Генерирует одну правильную строку расписания"""
 
     course = random.randint(1, 4)
@@ -99,7 +98,7 @@ def generate_name_options(load_type: str) -> str:
         return random.choice(abbreviations[load_type])
     return load_type
 
-def generate_numerical_logical_errors(dataset:List[Dict[str, str]]) -> None:
+def generate_numerical_logical_errors(dataset) -> None:
     """Добавляет некорректные числа, логические ошибки и пустые ячейки в словарь данных. """
 
     total = len(dataset)
@@ -125,7 +124,7 @@ def generate_numerical_logical_errors(dataset:List[Dict[str, str]]) -> None:
 def generate_and_save_raw_data(filename: str = "schedule_raw.csv", rows_count: int = 750):
     """Генерация csv файла с корректными и не корректными данными"""
 
-    raw_data: List[Dict[str, str]] = [generate_valid_schedule() for _ in range(rows_count)]
+    raw_data = [generate_valid_schedule() for _ in range(rows_count)]
 
     for row in raw_data:
         row["ФИО"] = generate_incorrect_string(row["ФИО"])
